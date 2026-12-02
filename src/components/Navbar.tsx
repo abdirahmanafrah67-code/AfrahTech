@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import NavFlyout, { type FlyoutKey } from './NavFlyout';
+import AnnouncementBar from './AnnouncementBar';
+import { ANNIVERSARY, anniversaryPhase } from '../data/anniversary';
 
 const languages = [
     { code: 'en', name: 'English' },
@@ -67,6 +69,7 @@ export default function Navbar() {
     };
 
     const isActive = (path: string) => !path.startsWith('/#') && location.pathname === path;
+    const showBadge = anniversaryPhase() !== 'ended';
 
     return (
         <header className="fixed top-0 inset-x-0 z-50" onMouseLeave={scheduleClose}>
@@ -76,10 +79,23 @@ export default function Navbar() {
                 } border-b border-black/[0.06]`}
             >
                 <div className="max-w-[1024px] h-full mx-auto px-4 sm:px-6 flex items-center justify-between">
-                    {/* Logo */}
-                    <Link to="/" className="flex-shrink-0" aria-label="Afraino home">
-                        <img src="/afraino-icon.jpg" alt="Afraino" className="w-7 h-7 rounded-[7px] object-cover" />
-                    </Link>
+                    {/* Logo (+ first-anniversary badge until the offer ends) */}
+                    <div className="flex-shrink-0 flex items-center gap-1.5">
+                        <Link to="/" aria-label="Afraino home">
+                            <img src="/afraino-icon.jpg" alt="Afraino" className="w-7 h-7 rounded-[7px] object-cover" />
+                        </Link>
+                        {showBadge && (
+                            <Link to={ANNIVERSARY.postUrl} aria-label="Afraino turns one: anniversary offer" title="Afraino turns one">
+                                <img
+                                    src={ANNIVERSARY.badge}
+                                    alt="1 Year Anniversary"
+                                    width={28}
+                                    height={28}
+                                    className="w-7 h-7 rounded-full hover:scale-110 transition-transform duration-300"
+                                />
+                            </Link>
+                        )}
+                    </div>
 
                     {/* Desktop links */}
                     <ul className="hidden md:flex items-center gap-7 lg:gap-9">
@@ -164,6 +180,9 @@ export default function Navbar() {
                     </div>
                 </div>
             </nav>
+
+            {/* Anniversary offer ribbon (hides itself after the offer ends) */}
+            {!isOpen && <AnnouncementBar />}
 
             {/* Desktop dropdown panel + soft page blur behind it */}
             <AnimatePresence>

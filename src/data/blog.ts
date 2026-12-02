@@ -30,6 +30,8 @@ export type Post = {
     coverAlt: string;
     body: Block[];
     faq: { q: string; a: string }[];
+    // Special page design instead of the standard article layout
+    layout?: 'anniversary';
 };
 
 const AUTHOR = 'Afraino Team';
@@ -1333,10 +1335,12 @@ export const posts: Post[] = [
         title: 'Afraino Turns One: Celebrating a Year of Active Building',
         metaTitle: 'Afraino Turns One | Celebrating a Year of Active Building',
         description:
-            'On December 5, Afraino celebrates its first anniversary. A look back at a year of building apps, websites and AI from Mogadishu, a thank-you to our clients, and what comes next.',
+            'On December 5, Afraino celebrates its first anniversary with 50% off all services until December 31. A look back at a year of building apps, websites and AI from Mogadishu.',
         keywords: [
             'Afraino anniversary',
             'Afraino one year',
+            'Afraino 50% off',
+            'app development discount Somalia',
             'software company Somalia',
             'tech company Mogadishu',
             'Afraino news',
@@ -1344,6 +1348,7 @@ export const posts: Post[] = [
         category: 'Company News',
         date: '2026-12-02',
         author: AUTHOR,
+        layout: 'anniversary',
         cover: '/blog/afraino-one-year-anniversary.jpg',
         coverAlt: 'Afraino anniversary poster: Celebrating 1 Year of Active Building, a golden number one wearing a crown, next anniversary December 5',
         body: [
@@ -1360,6 +1365,8 @@ export const posts: Post[] = [
             p(`This year we also started our [blog](/blog), with practical guides on what apps and websites cost, how to publish on Google Play, how mobile money integration works, how to choose a software company, and how AI can serve customers in Somali. Our goal is simple: help Somali businesses make better technology decisions, whether or not they work with us.`),
             h('Thank you'),
             p(`To our clients: thank you for trusting a young company with your ideas, your customers and your brand. To the people who use our apps every day: your feedback shapes every update we ship. And to our team in Mogadishu: thank you for a year of late nights, careful work and constant learning. Everything on this page is yours.`),
+            h('Our anniversary gift: 50% off all services'),
+            p(`To celebrate our first year, we are offering **50% off all our services**, including mobile apps, websites, AI chatbots and agents, UI/UX design and branding, for new projects booked between **December 5 and December 31, 2026**. The work itself can start later; the project just needs to be agreed within those dates. [Book a free consultation](/book) or message us on WhatsApp to claim it.`),
             h('What comes next'),
             p(`Our second year starts on December 5, and we are just getting started. We will keep building apps, websites and AI for businesses across Somalia, East Africa and beyond, keep publishing guides, and keep raising the standard of what is built here. Stay tuned to what we are building.`),
             p(`If you have an idea you want to bring to life in our second year, [book a free consultation](/book) or see [our work](/portfolio). Here's to the next year of building.`),
@@ -1367,6 +1374,7 @@ export const posts: Post[] = [
         ],
         faq: [
             { q: 'When is Afraino’s anniversary?', a: 'Afraino celebrates its anniversary on December 5. December 5, 2026 marks the company’s first year.' },
+            { q: 'What is the Afraino anniversary offer?', a: '50% off all Afraino services for new projects booked between December 5 and December 31, 2026. The work can start later; the project needs to be agreed within those dates.' },
             { q: 'Where is Afraino based?', a: 'Afraino is headquartered in Mogadishu, Somalia, and works with clients in Somalia, East Africa, Europe and the Caribbean.' },
             { q: 'What does Afraino build?', a: 'Mobile apps for Android and iPhone, websites and web platforms, AI assistants and WhatsApp chatbots, and UI/UX design for businesses.' },
         ],

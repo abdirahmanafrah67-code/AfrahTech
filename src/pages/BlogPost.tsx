@@ -1,6 +1,8 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ChevronRight, MessageCircle } from 'lucide-react';
-import { getPost, sortedPosts, readingMinutes, inlineHtml, type Block } from '../data/blog';
+import { getPost, sortedPosts, readingMinutes } from '../data/blog';
+import ArticleBody from '../components/ArticleBody';
+import AnniversaryPost from './AnniversaryPost';
 
 const formatDate = (iso: string, lang: string) =>
     new Date(iso + 'T00:00:00').toLocaleDateString(lang === 'so' ? 'so-SO' : 'en-GB', {
@@ -9,35 +11,13 @@ const formatDate = (iso: string, lang: string) =>
         year: 'numeric',
     });
 
-// Content is our own static data (src/data/blog.ts); inlineHtml escapes it
-// and only adds <strong> and <a>.
-const Html = ({ as: Tag, text }: { as: 'p' | 'h2' | 'h3' | 'li'; text: string }) => (
-    <Tag dangerouslySetInnerHTML={{ __html: inlineHtml(text) }} />
-);
-
-function renderBlock(b: Block, i: number) {
-    switch (b.type) {
-        case 'p': return <Html key={i} as="p" text={b.text} />;
-        case 'h2': return <Html key={i} as="h2" text={b.text} />;
-        case 'h3': return <Html key={i} as="h3" text={b.text} />;
-        case 'ul': return <ul key={i}>{b.items.map((t, j) => <Html key={j} as="li" text={t} />)}</ul>;
-        case 'ol': return <ol key={i}>{b.items.map((t, j) => <Html key={j} as="li" text={t} />)}</ol>;
-        case 'quote':
-            return (
-                <blockquote key={i}>
-                    <p>“{b.text}”</p>
-                    {b.cite && <cite>{b.cite}</cite>}
-                </blockquote>
-            );
-    }
-}
-
 export default function BlogPost() {
     const { slug = '' } = useParams();
     const post = getPost(slug);
     if (!post) return <Navigate to="/blog" replace />;
 
     const related = sortedPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+    if (post.layout === 'anniversary') return <AnniversaryPost post={post} related={related} />;
     const so = post.lang === 'so';
 
     return (
@@ -62,7 +42,7 @@ export default function BlogPost() {
             </div>
 
             <div className="max-w-[720px] mx-auto px-4 sm:px-6">
-                <div className="article-body mt-10">{post.body.map(renderBlock)}</div>
+                <ArticleBody blocks={post.body} className="mt-10" />
 
                 {/* FAQ */}
                 {post.faq.length > 0 && (
