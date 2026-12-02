@@ -5,12 +5,12 @@ import type { Post } from '../data/blog';
 import ArticleBody from '../components/ArticleBody';
 import { ANNIVERSARY, anniversaryPhase, daysUntilAnniversary } from '../data/anniversary';
 
-// Colours taken from the anniversary poster
-const TEAL_TOP = '#013132';
-const TEAL_BOTTOM = '#017571';
-const GOLD = '#f7c600';
+// Apple-style neutral palette (deliberately not the brand colours)
 const INK = '#1d1d1f';
 const MUTED = '#6e6e73';
+const BLUE = '#0071e3';
+const LINK = '#0066cc';
+const PANEL = '#f5f5f7';
 
 const stats = [
     { value: '20+', label: 'Projects delivered' },
@@ -33,7 +33,9 @@ const builtThisYear = [
 const WHATSAPP_OFFER = `https://wa.me/252619849199?text=${encodeURIComponent("Hi Afraino, I'd like to claim the 50% anniversary offer.")}`;
 
 const formatDate = (iso: string) =>
-    new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const pillClass = 'inline-flex items-center rounded-full px-5 py-2.5 text-[15px] text-white transition-colors hover:brightness-110';
 
 export default function AnniversaryPost({ post, related }: { post: Post; related: Post[] }) {
     const reduceMotion = useReducedMotion();
@@ -49,9 +51,9 @@ export default function AnniversaryPost({ post, related }: { post: Post; related
                   transition: { duration: 0.8, delay, ease: [0.25, 0.1, 0.25, 1] },
               };
 
-    // The offer has its own section on this page, so leave it out of the story text
+    // The offer has its own section on this page, and the closing carries the
+    // team signature, so leave both out of the story text
     const giftAt = post.body.findIndex((b) => b.type === 'h2' && b.text.startsWith('Our anniversary gift'));
-    // (the closing band carries the team signature, so drop it from the text too)
     const story = post.body.filter(
         (b, i) => !(giftAt >= 0 && (i === giftAt || i === giftAt + 1)) && !(b.type === 'p' && b.text.startsWith('**The Afraino Team**')),
     );
@@ -59,105 +61,81 @@ export default function AnniversaryPost({ post, related }: { post: Post; related
     const statusLabel =
         phase === 'before'
             ? days === 0
-                ? 'Celebrating today · December 5'
-                : `Celebrating in ${days} ${days === 1 ? 'day' : 'days'} · December 5`
+                ? 'Celebrating today, December 5.'
+                : `Celebrating in ${days} ${days === 1 ? 'day' : 'days'}, on December 5.`
             : phase === 'offer'
-              ? 'Anniversary offer live · Ends December 31'
-              : 'Celebrated December 5, 2026';
+              ? 'The anniversary offer is live until December 31.'
+              : 'Celebrated December 5, 2026.';
 
     return (
-        <article lang={post.lang} className="bg-white">
-            {/* Hero */}
-            <section
-                className="relative overflow-hidden pt-28 md:pt-32 pb-20 md:pb-28 text-white"
-                style={{ background: `linear-gradient(180deg, ${TEAL_TOP} 0%, #01504e 55%, ${TEAL_BOTTOM} 100%)` }}
-            >
-                <div
-                    aria-hidden="true"
-                    className="absolute -right-40 top-1/3 w-[700px] h-[700px] rounded-full opacity-30 blur-3xl"
-                    style={{ background: 'radial-gradient(circle, #19c9a6 0%, transparent 65%)' }}
-                />
-                <div className="relative max-w-[1024px] mx-auto px-4 sm:px-6 grid md:grid-cols-[1.1fr_0.9fr] gap-12 md:gap-10 items-center">
-                    <motion.div {...rise()}>
-                        <div className="flex items-center gap-3 text-[13px] text-white/60">
-                            <img src={ANNIVERSARY.badge} alt="" width={36} height={36} className="w-9 h-9 rounded-full" />
-                            <span>
-                                Company News · <time dateTime={post.date}>{formatDate(post.date)}</time>
-                            </span>
-                        </div>
-                        <h1 className="mt-6 text-[48px] sm:text-[64px] md:text-[76px] leading-[1.02] font-semibold tracking-[-0.04em]">
-                            Afraino
-                            <br />
-                            turns <span style={{ color: GOLD }}>one.</span>
-                        </h1>
-                        <p className="mt-6 max-w-[460px] text-[19px] md:text-[21px] leading-[1.4] text-white/75">
-                            A year of building apps, websites and AI from Mogadishu. To celebrate, every service is{' '}
-                            <span className="text-white font-semibold">{ANNIVERSARY.discount} off</span> until December 31.
-                        </p>
-                        <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[13px] text-white/90">
-                            <span className="w-1.5 h-1.5 rounded-full" style={{ background: GOLD }} />
-                            {statusLabel}
-                        </p>
-                        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                            <a
-                                href="#offer"
-                                className="inline-flex items-center rounded-full px-6 py-3 text-[15px] font-semibold transition-transform hover:scale-[1.03]"
-                                style={{ background: GOLD, color: '#0A2E28' }}
-                            >
-                                Get {ANNIVERSARY.discount} off
-                            </a>
-                            <a href="#story" className="inline-flex items-center gap-0.5 text-[17px] text-white hover:underline">
-                                Read the story <ChevronRight className="w-4 h-4" />
-                            </a>
-                        </div>
-                    </motion.div>
+        <article lang={post.lang} className="bg-white" style={{ color: INK }}>
+            {/* Headline */}
+            <header className="pt-28 md:pt-36 px-4 sm:px-6">
+                <motion.div {...rise()} className="max-w-[860px] mx-auto text-center">
+                    <p className="text-[14px] font-semibold" style={{ color: MUTED }}>
+                        Company News · <time dateTime={post.date}>{formatDate(post.date)}</time>
+                    </p>
+                    <h1 className="mt-4 text-[48px] sm:text-[64px] md:text-[80px] leading-[1.02] font-semibold tracking-[-0.045em]">
+                        Afraino turns one.
+                    </h1>
+                    <p className="mt-5 max-w-[640px] mx-auto text-[19px] md:text-[24px] leading-[1.35]" style={{ color: MUTED }}>
+                        A year of building apps, websites and AI from Mogadishu. To celebrate, every service is {ANNIVERSARY.discount} off
+                        until December 31.
+                    </p>
+                    <p className="mt-4 text-[14px]" style={{ color: MUTED }}>{statusLabel}</p>
+                    <div className="mt-7 flex flex-wrap justify-center items-center gap-x-6 gap-y-3">
+                        <a href="#offer" className={pillClass} style={{ background: BLUE }}>
+                            Get {ANNIVERSARY.discount} off
+                        </a>
+                        <a href="#story" className="inline-flex items-center gap-0.5 text-[17px] hover:underline" style={{ color: LINK }}>
+                            Read the story <ChevronRight className="w-4 h-4" />
+                        </a>
+                    </div>
+                </motion.div>
 
-                    <motion.div {...rise(0.15)} className="mx-auto w-full max-w-[300px] md:max-w-[380px]">
+                <motion.div {...rise(0.15)} className="mt-12 md:mt-16 max-w-[1024px] mx-auto">
+                    <div className="rounded-[28px] py-10 md:py-14 px-6 flex justify-center" style={{ background: PANEL }}>
                         <img
                             src="/blog/afraino-one-year-poster.jpg"
                             alt={post.coverAlt}
                             width={1024}
                             height={1280}
-                            className="w-full h-auto rounded-[28px] ring-1 ring-white/10 shadow-[0_40px_90px_rgba(0,0,0,0.45)]"
+                            className="w-full max-w-[340px] md:max-w-[400px] h-auto rounded-[20px] shadow-[0_24px_60px_rgba(0,0,0,0.18)]"
                         />
-                    </motion.div>
-                </div>
-            </section>
+                    </div>
+                </motion.div>
+            </header>
 
             {/* Year one in numbers */}
-            <section className="py-16 md:py-20 border-b border-black/[0.06]">
-                <dl className="max-w-[1024px] mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 text-center">
+            <section className="py-16 md:py-24 px-4 sm:px-6">
+                <dl className="max-w-[1024px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6 text-center">
                     {stats.map((s, i) => (
                         <motion.div key={s.label} {...rise(i * 0.08)}>
                             <dt className="sr-only">{s.label}</dt>
-                            <dd className="text-[34px] md:text-[44px] leading-none font-semibold tracking-[-0.03em]" style={{ color: INK }}>
-                                {s.value}
-                            </dd>
-                            <dd className="mt-2 text-[14px]" style={{ color: MUTED }}>{s.label}</dd>
+                            <dd className="text-[40px] md:text-[56px] leading-none font-semibold tracking-[-0.04em]">{s.value}</dd>
+                            <dd className="mt-2 text-[14px] md:text-[15px]" style={{ color: MUTED }}>{s.label}</dd>
                         </motion.div>
                     ))}
                 </dl>
             </section>
 
             {/* Anniversary offer */}
-            <section id="offer" className="scroll-mt-24 bg-[#f5f5f7] py-20 md:py-28">
-                <motion.div {...rise()} className="max-w-[820px] mx-auto px-4 sm:px-6 text-center">
-                    <img src={ANNIVERSARY.badgeLarge} alt="1 Year Anniversary badge" width={96} height={96} className="mx-auto w-20 h-20 md:w-24 md:h-24 rounded-full" />
-                    <p className="mt-6 text-[17px] md:text-[19px] font-semibold" style={{ color: TEAL_BOTTOM }}>Our anniversary gift</p>
-                    <h2 className="mt-2 text-[64px] sm:text-[96px] md:text-[128px] leading-[0.95] font-semibold tracking-[-0.05em]" style={{ color: INK }}>
+            <section id="offer" className="scroll-mt-24 px-4 sm:px-6">
+                <motion.div {...rise()} className="max-w-[1024px] mx-auto rounded-[28px] py-16 md:py-24 px-6 text-center" style={{ background: PANEL }}>
+                    <img src={ANNIVERSARY.badgeLarge} alt="1 Year Anniversary badge" width={80} height={80} className="mx-auto w-16 h-16 md:w-20 md:h-20 rounded-full" />
+                    <p className="mt-6 text-[17px] md:text-[19px] font-semibold" style={{ color: MUTED }}>Our anniversary gift</p>
+                    <h2 className="mt-1 text-[64px] sm:text-[96px] md:text-[120px] leading-[0.95] font-semibold tracking-[-0.05em]">
                         {ANNIVERSARY.discount} off.
                     </h2>
-                    <p className="mt-5 text-[21px] md:text-[24px] leading-[1.3] font-medium" style={{ color: INK }}>
-                        Every Afraino service. December 5 to 31.
-                    </p>
+                    <p className="mt-5 text-[21px] md:text-[24px] leading-[1.3]">Every Afraino service. December 5 to 31.</p>
                     <ul className="mt-8 flex flex-wrap justify-center gap-2">
                         {services.map((s) => (
-                            <li key={s} className="rounded-full bg-white px-4 py-2 text-[14px]" style={{ color: INK }}>{s}</li>
+                            <li key={s} className="rounded-full bg-white px-4 py-2 text-[14px]">{s}</li>
                         ))}
                     </ul>
                     <div className="mt-10 flex flex-wrap justify-center items-center gap-x-6 gap-y-3">
-                        <Link to="/book" className="btn-primary">Book a free consultation</Link>
-                        <a href={WHATSAPP_OFFER} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[17px] hover:underline" style={{ color: '#0066cc' }}>
+                        <Link to="/book" className={pillClass} style={{ background: BLUE }}>Book a free consultation</Link>
+                        <a href={WHATSAPP_OFFER} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[17px] hover:underline" style={{ color: LINK }}>
                             <MessageCircle className="w-4 h-4" /> Claim on WhatsApp
                         </a>
                     </div>
@@ -169,21 +147,17 @@ export default function AnniversaryPost({ post, related }: { post: Post; related
             </section>
 
             {/* The story */}
-            <section id="story" className="scroll-mt-24 pt-20 md:pt-24">
-                <div className="max-w-[720px] mx-auto px-4 sm:px-6">
-                    <h2 className="text-[32px] md:text-[44px] leading-[1.1] font-semibold tracking-[-0.03em]" style={{ color: INK }}>
-                        Our first year.
-                    </h2>
+            <section id="story" className="scroll-mt-24 pt-20 md:pt-28 px-4 sm:px-6">
+                <div className="max-w-[720px] mx-auto">
+                    <h2 className="text-[32px] md:text-[48px] leading-[1.08] font-semibold tracking-[-0.035em]">Our first year.</h2>
                     <ArticleBody blocks={story} className="mt-8" />
                 </div>
             </section>
 
             {/* Built in year one */}
-            <section className="py-20 md:py-24">
-                <div className="max-w-[1024px] mx-auto px-4 sm:px-6">
-                    <h2 className="text-[32px] md:text-[44px] leading-[1.1] font-semibold tracking-[-0.03em] text-center" style={{ color: INK }}>
-                        Built in year one.
-                    </h2>
+            <section className="py-20 md:py-28 px-4 sm:px-6">
+                <div className="max-w-[1024px] mx-auto">
+                    <h2 className="text-[32px] md:text-[48px] leading-[1.08] font-semibold tracking-[-0.035em] text-center">Built in year one.</h2>
                     <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
                         {builtThisYear.map((p, i) => {
                             const external = p.href.startsWith('http');
@@ -193,19 +167,20 @@ export default function AnniversaryPost({ post, related }: { post: Post; related
                                         <img src={p.image} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
                                     </div>
                                     <div className="p-5">
-                                        <h3 className="flex items-center gap-1 text-[17px] font-semibold" style={{ color: INK }}>
+                                        <h3 className="flex items-center gap-1 text-[17px] font-semibold">
                                             {p.name} {external && <ArrowUpRight className="w-4 h-4 opacity-50" />}
                                         </h3>
                                         <p className="mt-1 text-[14px] leading-[1.45]" style={{ color: MUTED }}>{p.text}</p>
                                     </div>
                                 </>
                             );
+                            const cls = 'group block rounded-[22px] overflow-hidden h-full';
                             return (
                                 <motion.div key={p.name} {...rise(i * 0.05)}>
                                     {external ? (
-                                        <a href={p.href} target="_blank" rel="noopener noreferrer" className="group block bg-[#f5f5f7] rounded-[22px] overflow-hidden h-full">{inner}</a>
+                                        <a href={p.href} target="_blank" rel="noopener noreferrer" className={cls} style={{ background: PANEL }}>{inner}</a>
                                     ) : (
-                                        <Link to={p.href} className="group block bg-[#f5f5f7] rounded-[22px] overflow-hidden h-full">{inner}</Link>
+                                        <Link to={p.href} className={cls} style={{ background: PANEL }}>{inner}</Link>
                                     )}
                                 </motion.div>
                             );
@@ -216,13 +191,13 @@ export default function AnniversaryPost({ post, related }: { post: Post; related
 
             {/* FAQ */}
             {post.faq.length > 0 && (
-                <section className="pb-20">
-                    <div className="max-w-[720px] mx-auto px-4 sm:px-6">
-                        <h2 className="text-[24px] md:text-[28px] font-semibold tracking-[-0.02em]" style={{ color: INK }}>Questions</h2>
+                <section className="pb-20 px-4 sm:px-6">
+                    <div className="max-w-[720px] mx-auto">
+                        <h2 className="text-[24px] md:text-[28px] font-semibold tracking-[-0.02em]">Questions</h2>
                         <div className="mt-5 divide-y divide-black/[0.08] border-y border-black/[0.08]">
                             {post.faq.map((f) => (
                                 <details key={f.q} className="group py-4">
-                                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-[16px] font-medium" style={{ color: INK }}>
+                                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-[16px] font-medium">
                                         {f.q}
                                         <ChevronRight className="w-4 h-4 flex-shrink-0 opacity-40 transition-transform group-open:rotate-90" />
                                     </summary>
@@ -235,42 +210,31 @@ export default function AnniversaryPost({ post, related }: { post: Post; related
             )}
 
             {/* Closing */}
-            <section
-                className="py-24 md:py-32 text-center text-white"
-                style={{ background: `linear-gradient(180deg, ${TEAL_TOP} 0%, ${TEAL_BOTTOM} 100%)` }}
-            >
-                <motion.div {...rise()} className="max-w-[720px] mx-auto px-4 sm:px-6">
-                    <h2 className="text-[40px] md:text-[64px] leading-[1.05] font-semibold tracking-[-0.04em]">
-                        Here’s to <span style={{ color: GOLD }}>year two.</span>
-                    </h2>
-                    <p className="mt-5 text-[19px] md:text-[21px] text-white/75">Stay tuned to what we are building.</p>
+            <section className="px-4 sm:px-6">
+                <motion.div {...rise()} className="max-w-[1024px] mx-auto rounded-[28px] py-20 md:py-28 px-6 text-center" style={{ background: PANEL }}>
+                    <h2 className="text-[40px] md:text-[64px] leading-[1.05] font-semibold tracking-[-0.045em]">Here’s to year two.</h2>
+                    <p className="mt-4 text-[19px] md:text-[21px]" style={{ color: MUTED }}>Stay tuned to what we are building.</p>
                     <div className="mt-8 flex flex-wrap justify-center items-center gap-x-6 gap-y-3">
-                        <Link
-                            to="/book"
-                            className="inline-flex items-center rounded-full px-6 py-3 text-[15px] font-semibold transition-transform hover:scale-[1.03]"
-                            style={{ background: GOLD, color: '#0A2E28' }}
-                        >
-                            Start your project
-                        </Link>
-                        <Link to="/portfolio" className="inline-flex items-center gap-0.5 text-[17px] text-white hover:underline">
+                        <Link to="/book" className={pillClass} style={{ background: BLUE }}>Start your project</Link>
+                        <Link to="/portfolio" className="inline-flex items-center gap-0.5 text-[17px] hover:underline" style={{ color: LINK }}>
                             See our work <ChevronRight className="w-4 h-4" />
                         </Link>
                     </div>
-                    <p className="mt-10 text-[14px] text-white/50">— The Afraino Team, Mogadishu</p>
+                    <p className="mt-10 text-[14px]" style={{ color: MUTED }}>The Afraino Team, Mogadishu</p>
                 </motion.div>
             </section>
 
             {/* Keep reading */}
-            <div className="max-w-[1024px] mx-auto px-4 sm:px-6 py-16">
-                <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-[#0A2E28]">Keep reading</h2>
+            <div className="max-w-[1024px] mx-auto px-4 sm:px-6 py-20">
+                <h2 className="text-[22px] font-semibold tracking-[-0.02em]">Keep reading</h2>
                 <div className="mt-5 grid sm:grid-cols-3 gap-4">
                     {related.map((p) => (
-                        <Link key={p.slug} to={`/blog/${p.slug}`} className="group surface rounded-[18px] overflow-hidden flex flex-col">
+                        <Link key={p.slug} to={`/blog/${p.slug}`} className="group rounded-[18px] overflow-hidden flex flex-col" style={{ background: PANEL }}>
                             <div className="aspect-video overflow-hidden">
                                 <img src={p.cover} alt={p.coverAlt} loading="lazy" className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />
                             </div>
                             <div className="p-4">
-                                <h3 className="text-[15px] leading-[1.3] font-semibold text-[#0A2E28]">{p.title}</h3>
+                                <h3 className="text-[15px] leading-[1.3] font-semibold">{p.title}</h3>
                             </div>
                         </Link>
                     ))}
