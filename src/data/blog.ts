@@ -11,7 +11,9 @@ export type Block =
     | { type: 'h3'; text: string }
     | { type: 'ul'; items: string[] }
     | { type: 'ol'; items: string[] }
-    | { type: 'quote'; text: string; cite?: string };
+    | { type: 'quote'; text: string; cite?: string }
+    // Preformatted code (shown as-is, no inline formatting)
+    | { type: 'code'; text: string; lang?: string };
 
 export type Post = {
     slug: string;
@@ -40,6 +42,8 @@ const UPDATED = '2026-11-19';
 const p = (text: string): Block => ({ type: 'p', text });
 const h = (text: string): Block => ({ type: 'h2', text });
 const quote = (text: string, cite?: string): Block => ({ type: 'quote', text, cite });
+const h3 = (text: string): Block => ({ type: 'h3', text });
+const code = (text: string, lang = 'json'): Block => ({ type: 'code', text: text.trim(), lang });
 
 export const posts: Post[] = [
     {
@@ -555,12 +559,15 @@ export const posts: Post[] = [
         slug: 'evc-plus-zaad-edahab-payment-integration',
         lang: 'en',
         title: 'EVC Plus, Zaad, Sahal and eDahab Payments in Your App or Website',
-        metaTitle: 'EVC Plus & Zaad Payment Integration for Apps and Websites',
+        metaTitle: 'EVC Plus & Zaad API Integration for Apps | WaafiPay Guide',
         description:
-            'How Somali businesses accept EVC Plus, Zaad, Sahal and eDahab inside apps and websites: how mobile money integration works, what you need, security, testing and common mistakes.',
+            'How to accept EVC Plus, Zaad, Sahal and eDahab in apps and websites, with a developer guide to the WaafiPay API: credentials, API_PURCHASE requests, responses, refunds and sandbox testing.',
         keywords: [
             'EVC Plus integration',
             'EVC Plus API',
+            'Zaad API',
+            'Telesom Zaad API',
+            'WaafiPay API',
             'Zaad payment integration',
             'mobile money payment Somalia',
             'payment gateway Somalia',
@@ -568,6 +575,7 @@ export const posts: Post[] = [
         ],
         category: 'Payments & E-commerce',
         date: '2026-11-22',
+        updated: '2026-12-02',
         author: AUTHOR,
         cover: '/blog/evc-plus-zaad-edahab-payment-integration.jpg',
         coverAlt: 'Customer paying at a counter using a mobile payment device',
@@ -588,12 +596,64 @@ export const posts: Post[] = [
             p(`Test every path, not only the happy one. Try successful payments, rejected payments, wrong PINs, insufficient balance, customers who never approve the request, and lost connections in the middle of a payment. Check that the order status, the receipt and your admin dashboard all show the same result. Small amounts with real wallets are the final test before launch.`),
             h('Common mistakes to avoid'),
             p(`The most common mistakes are keeping secret keys inside the app, marking orders as paid before the provider confirms, ignoring failed and timed-out payments, and forgetting to reconcile daily totals against the provider's reports. Each of these can cost real money, and all of them are avoidable with careful design.`),
-            p(`Afraino integrates Somali mobile money into [mobile apps](/mobile-app-development) and [websites](/web-development). If you are building an [online shop](/blog/ecommerce-website-somalia) or a booking system, [book a free consultation](/book) and we will help you plan the payment flow.`),
+            h('For developers: EVC Plus, ZAAD and SAHAL with the WaafiPay API'),
+            p(`If you are a developer, the best-documented route today is **WaafiPay**. Its [official API documentation](https://docs.waafipay.com/) covers the EVC Plus (Hormuud), ZAAD (Telesom), SAHAL (Golis) and WAAFI wallets, as well as cards. eDahab is not listed in those documents, so confirm support for it directly with the provider. The notes below summarise the official documentation at the time of writing; always build against the current version.`),
+            h3('Two ways to integrate'),
+            p(`With the **direct API**, your server sends a purchase request containing the customer's wallet number, and the customer approves the payment from their own wallet; your app never sees their PIN. With the **hosted payment page**, your server requests a payment page using the service name **HPP_PURCHASE** and redirects the customer to the page address it returns, and WaafiPay then calls your HTTPS success or failure callback. The direct API gives you a fully native checkout inside your app, while the hosted page is quicker to set up for a website.`),
+            h3('Credentials and onboarding'),
+            p(`According to the documentation, merchants register in person at a WAAFI office to receive their credentials. The direct API uses a **merchantUid**, **apiUserId** and **apiKey**; the hosted page uses a **merchantUid**, **storeId** and **hppKey**. Treat all of them like passwords: keep them on your server or in a secret manager, and never put them inside a mobile app or front-end code.`),
+            h3('A purchase request'),
+            p(`Every call is a JSON POST to the **/asm** endpoint, with a sandbox environment for testing and a separate production environment. A wallet purchase uses the service name **API_PURCHASE** and the payment method **MWALLET_ACCOUNT**. Phone numbers go in full international format without a plus sign or leading zero, for example 252611111111. The request looks like this, with placeholder values:`),
+            code(`
+{
+  "schemaVersion": "1.0",
+  "requestId": "<unique id for every request>",
+  "timestamp": "<date and time of the request>",
+  "channelName": "WEB",
+  "serviceName": "API_PURCHASE",
+  "serviceParams": {
+    "merchantUid": "<your merchantUid>",
+    "apiUserId": "<your apiUserId>",
+    "apiKey": "<your apiKey>",
+    "paymentMethod": "MWALLET_ACCOUNT",
+    "payerInfo": { "accountNo": "252611111111" },
+    "transactionInfo": {
+      "referenceId": "ORDER-1001",
+      "invoiceId": "INV-1001",
+      "amount": "10",
+      "currency": "USD",
+      "description": "Order 1001"
+    }
+  }
+}`),
+            p(`Two details are easy to miss. The **requestId** must be unique for every request, and your own **referenceId** lets you match the payment to the right order and avoid charging it twice. Amounts are processed to two decimal places, and the documentation says extra decimals are cut off rather than rounded, so round amounts yourself before sending them.`),
+            h3('Reading the response'),
+            p(`A successful call returns **responseCode "2001"** with **responseMsg "RCS_SUCCESS"**, but the documentation warns that 2001 on its own does not mean the money has been captured. Check that **params.state** is **APPROVED**, and store the **transactionId** and **issuerTransactionId** with the order so you can reconcile payments and handle refunds later. Only mark the order as paid after this check, on your server:`),
+            code(`
+{
+  "responseCode": "2001",
+  "errorCode": "0",
+  "responseMsg": "RCS_SUCCESS",
+  "params": {
+    "state": "APPROVED",
+    "referenceId": "ORDER-1001",
+    "transactionId": "<WaafiPay transaction id>",
+    "issuerTransactionId": "<wallet provider transaction id>",
+    "txAmount": "10.0",
+    "merchantCharges": "<fee>"
+  }
+}`),
+            h3('Holds, reversals and refunds'),
+            p(`For bookings and deliveries where the final amount is confirmed later, the **pre-authorization** flow places a hold with **API_PREAUTHORIZE**, then either captures it with **API_PREAUTHORIZE_COMMIT** or releases it with **API_PREAUTHORIZE_CANCEL**. A completed direct purchase can be reversed with **API_REVERSAL**, which the documentation limits to purchases made within the last 24 hours that have not yet been settled. Payments made through the hosted page are refunded with **HPP_REFUNDPURCHASE**, which also supports partial refunds.`),
+            h3('Testing in the sandbox'),
+            p(`The sandbox provides test wallets for each network, for example 252611111111 for EVC Plus, 252631111111 for ZAAD and 252901111111 for SAHAL, all with the test PIN 1212. They only work in the sandbox, never in production. Test the unhappy paths as carefully as the successful ones: rejected payments, customers who never approve, timeouts and a customer tapping the pay button twice.`),
+            p(`Afraino integrates Somali mobile money into [mobile apps](/mobile-app-development) and [websites](/web-development). If you are building an [online shop](/blog/ecommerce-website-somalia), a booking system or any app that takes payments, [book a free consultation](/book) and we will help you plan and build the payment flow.`),
         ],
         faq: [
             { q: 'Can my website accept EVC Plus payments?', a: 'Yes. Websites and apps can accept EVC Plus and other Somali mobile money through a merchant API or a payment gateway. You usually need a registered business and a merchant agreement with the provider.' },
             { q: 'Can one integration accept EVC Plus, Zaad and eDahab together?', a: 'Some local payment gateways connect to several wallets through one integration. Confirm which wallets, fees and regions are supported with the provider before you start.' },
             { q: 'Is mobile money integration secure?', a: 'It is secure when the credentials stay on your server, every payment is confirmed directly with the provider, and all traffic uses HTTPS.' },
+            { q: 'Is there an API for EVC Plus and Zaad?', a: 'Yes. WaafiPay publishes API documentation covering EVC Plus, ZAAD, SAHAL and WAAFI wallets, with a sandbox for testing. Merchants receive their API credentials after registering with WAAFI.' },
         ],
     },
     {
@@ -1418,6 +1478,7 @@ export const bodyHtml = (post: Post) =>
                 case 'ul': return `<ul>${b.items.map((i) => `<li>${inlineHtml(i)}</li>`).join('')}</ul>`;
                 case 'ol': return `<ol>${b.items.map((i) => `<li>${inlineHtml(i)}</li>`).join('')}</ol>`;
                 case 'quote': return `<blockquote><p>${inlineHtml(b.text)}</p>${b.cite ? `<cite>${escapeHtml(b.cite)}</cite>` : ''}</blockquote>`;
+                case 'code': return `<pre><code>${escapeHtml(b.text)}</code></pre>`;
             }
         })
         .join('\n');

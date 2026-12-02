@@ -20,6 +20,12 @@ function renderBlock(b: Block, i: number) {
                     {b.cite && <cite>{b.cite}</cite>}
                 </blockquote>
             );
+        case 'code':
+            return (
+                <pre key={i} className="not-prose my-6 overflow-x-auto rounded-[16px] bg-[#f5f5f7] p-4 md:p-5 text-[13px] leading-[1.55] text-[#1d1d1f]">
+                    <code className="font-mono">{b.text}</code>
+                </pre>
+            );
     }
 }
 
