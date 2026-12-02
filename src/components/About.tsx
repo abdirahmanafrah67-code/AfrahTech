@@ -13,7 +13,7 @@ const teamMembers = [
 const stats = [
     { value: '20+', label: 'Projects Delivered', icon: Award },
     { value: '7+', label: 'Countries Served', icon: Globe },
-    { value: '24/7', label: 'Support Available', icon: Clock },
+    { value: '24/7', label: 'AI Assistant', icon: Clock },
     { value: '2025', label: 'Founded in Mogadishu', icon: Sparkles },
 ];
 
