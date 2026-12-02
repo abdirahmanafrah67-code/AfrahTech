@@ -118,5 +118,9 @@
     "fikradaha-app-ganacsi-soomaaliya":  {
                                              "unsplash":  "https://unsplash.com/photos/write-ideas-book-on-brown-wooden-board-AXqMy8MSSdk",
                                              "alt":  "Write Ideas book on brown wooden board"
-                                         }
+                                         },
+    "afraino-one-year-anniversary":  {
+                                         "source":  "Afraino (own anniversary poster, placed on a teal background)",
+                                         "alt":  "Celebrating 1 Year of Active Building"
+                                     }
 }
