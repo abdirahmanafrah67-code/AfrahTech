@@ -122,5 +122,55 @@
     "afraino-one-year-anniversary":  {
                                          "source":  "Afraino (own anniversary poster, placed on a teal background)",
                                          "alt":  "Celebrating 1 Year of Active Building"
-                                     }
+                                     },
+    "ai-automation-business-somalia":  {
+                                           "unsplash":  "https://unsplash.com/photos/white-robot-near-brown-wall-2EJCSULRwC8",
+                                           "alt":  "white robot near brown wall",
+                                           "note":  "cropped to 16:9"
+                                       },
+    "ai-agents-vs-chatbots":  {
+                                  "unsplash":  "https://unsplash.com/photos/a-laptop-with-a-keyboard-FAwZCAturoI",
+                                  "alt":  "a laptop with a keyboard",
+                                  "note":  "cropped to 16:9"
+                              },
+    "ai-automation-cost":  {
+                               "unsplash":  "https://unsplash.com/photos/man-in-grey-crew-neck-t-shirt-smiling-to-woman-on-counter-Ox6SW103KtM",
+                               "alt":  "man in grey crew-neck t-shirt smiling to woman on counter",
+                               "note":  "cropped to 16:9"
+                           },
+    "whatsapp-automation-business":  {
+                                         "unsplash":  "https://unsplash.com/photos/a-person-holding-a-cell-phone-in-front-of-a-laptop-v-FOvoL3onk",
+                                         "alt":  "a person holding a cell phone in front of a laptop",
+                                         "note":  "cropped to 16:9"
+                                     },
+    "ai-document-processing":  {
+                                   "unsplash":  "https://unsplash.com/photos/a-receipt-sitting-on-top-of-a-wooden-table-recgFWxDO1Y",
+                                   "alt":  "A receipt sitting on top of a wooden table",
+                                   "note":  "cropped to 16:9"
+                               },
+    "train-ai-chatbot-business-data":  {
+                                           "unsplash":  "https://unsplash.com/photos/two-people-reviewing-documents-at-a-table-MhqUBTxQ3Hw",
+                                           "alt":  "Two people reviewing documents at a table",
+                                           "note":  "cropped to 16:9"
+                                       },
+    "ai-voice-agent-somali":  {
+                                  "unsplash":  "https://unsplash.com/photos/a-smiling-woman-wearing-a-headset-at-a-computer-wnpf3Q5pkXA",
+                                  "alt":  "A smiling woman wearing a headset at a computer",
+                                  "note":  "cropped to 16:9"
+                              },
+    "workflow-automation-tools":  {
+                                      "unsplash":  "https://unsplash.com/photos/two-people-using-laptops-outdoors-on-a-blue-cushion-GDrqainbhRQ",
+                                      "alt":  "Two people using laptops outdoors on a blue cushion",
+                                      "note":  "cropped to 16:9"
+                                  },
+    "ai-automation-data-privacy":  {
+                                       "unsplash":  "https://unsplash.com/photos/a-golden-padlock-sitting-on-top-of-a-keyboard-FnA5pAzqhMM",
+                                       "alt":  "a golden padlock sitting on top of a keyboard",
+                                       "note":  "cropped to 16:9"
+                                   },
+    "ai-shaqooyinka-si-toos-ah-ganacsiga":  {
+                                                "unsplash":  "https://unsplash.com/photos/panel-discussion-with-diverse-speakers-in-a-modern-room-rOIIHqh2itM",
+                                                "alt":  "Panel discussion with diverse speakers in a modern room",
+                                                "note":  "cropped to 16:9"
+                                            }
 }
