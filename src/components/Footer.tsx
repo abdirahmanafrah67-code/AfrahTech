@@ -40,7 +40,7 @@ export default function Footer() {
     ];
 
     return (
-        <footer className="surface text-[12px] leading-[1.33] text-[#0A2E28]/60">
+        <footer className="surface text-[14px] leading-[1.45] text-[#0A2E28]/60">
             <div className="max-w-[1024px] mx-auto px-4 sm:px-6 pt-10 pb-8">
                 <div className="pb-4 border-b border-black/10 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
                     <Link to="/" className="flex-shrink-0">
@@ -52,7 +52,7 @@ export default function Footer() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-8 py-8">
                     {columns.map((col) => (
                         <div key={col.title}>
-                            <h4 className="text-[12px] font-semibold text-[#0A2E28] tracking-normal mb-2.5">{col.title}</h4>
+                            <h4 className="text-[14px] font-semibold text-[#0A2E28] tracking-normal mb-2.5">{col.title}</h4>
                             <ul className="space-y-2">
                                 {col.links.map((l) => (
                                     <li key={l.label}>
@@ -66,7 +66,7 @@ export default function Footer() {
                     ))}
 
                     <div>
-                        <h4 className="text-[12px] font-semibold text-[#0A2E28] tracking-normal mb-2.5">{t('footer.contact')}</h4>
+                        <h4 className="text-[14px] font-semibold text-[#0A2E28] tracking-normal mb-2.5">{t('footer.contact')}</h4>
                         <ul className="space-y-2">
                             <li><a href={`mailto:${BUSINESS.email}`} className="hover:underline hover:text-[#0A2E28]">{BUSINESS.email}</a></li>
                             <li><a href={BUSINESS.phoneHref} className="hover:underline hover:text-[#0A2E28]">{BUSINESS.phone}</a></li>
@@ -79,7 +79,7 @@ export default function Footer() {
                     </div>
 
                     <div>
-                        <h4 className="text-[12px] font-semibold text-[#0A2E28] tracking-normal mb-2.5">Hours</h4>
+                        <h4 className="text-[14px] font-semibold text-[#0A2E28] tracking-normal mb-2.5">Hours</h4>
                         <ul className="space-y-2">
                             {BUSINESS.hours.map((h) => <li key={h}>{h}</li>)}
                             <li>

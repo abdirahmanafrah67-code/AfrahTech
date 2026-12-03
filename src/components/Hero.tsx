@@ -5,10 +5,18 @@ import { Link } from 'react-router-dom';
 
 const facebookVideoUrl = 'https://www.facebook.com/share/v/1HNUYMQDmm/?mibextid=wwXIfr';
 
+const facts = [
+    { value: '2025', label: 'Founded in Mogadishu' },
+    { value: '20+', label: 'Projects delivered' },
+    { value: '7+', label: 'Countries served' },
+    { value: '3', label: 'Apps on Google Play' },
+];
+
 export default function Hero() {
     const { t } = useTranslation();
 
     return (
+        <>
         <section id="home" className="bg-[#f5f5f7] relative overflow-hidden pt-12">
             <div className="max-w-[1024px] mx-auto px-6 pt-16 md:pt-24 text-center text-[#0A2E28]">
                 <motion.h1
@@ -69,5 +77,18 @@ export default function Hero() {
                 />
             </motion.div>
         </section>
+
+        {/* Company facts (all confirmed by the owner) */}
+        <dl className="bg-white border-b border-black/[0.06]">
+            <div className="max-w-[1024px] mx-auto px-4 sm:px-6 py-8 md:py-10 grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-4 text-center">
+                {facts.map((f) => (
+                    <div key={f.label}>
+                        <dd className="text-[28px] md:text-[34px] leading-none font-semibold tracking-[-0.03em] text-[#0A2E28]">{f.value}</dd>
+                        <dt className="mt-2 text-[14px] md:text-[15px] text-[#0A2E28]/65">{f.label}</dt>
+                    </div>
+                ))}
+            </div>
+        </dl>
+        </>
     );
 }

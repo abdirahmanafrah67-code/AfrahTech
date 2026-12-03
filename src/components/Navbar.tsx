@@ -98,7 +98,7 @@ export default function Navbar() {
                     </div>
 
                     {/* Desktop links */}
-                    <ul className="hidden md:flex items-center gap-7 lg:gap-9">
+                    <ul className="hidden lg:flex items-center gap-6 xl:gap-7">
                         {navLinks.map((link) => (
                             <li key={link.path} onMouseEnter={() => openFlyout(link.flyout ?? null)}>
                                 <Link
@@ -106,7 +106,7 @@ export default function Navbar() {
                                     onFocus={() => openFlyout(link.flyout ?? null)}
                                     aria-haspopup={link.flyout ? 'true' : undefined}
                                     aria-expanded={link.flyout ? flyout === link.flyout : undefined}
-                                    className={`text-[12px] tracking-[-0.01em] transition-colors ${
+                                    className={`text-[14px] whitespace-nowrap tracking-[-0.01em] transition-colors ${
                                         isActive(link.path) || (link.flyout && flyout === link.flyout)
                                             ? 'text-[#0A2E28] font-medium'
                                             : 'text-[#0A2E28]/75 hover:text-[#0A2E28]'
@@ -123,7 +123,7 @@ export default function Navbar() {
                         <div className="relative">
                             <button
                                 onClick={() => setIsLangOpen(!isLangOpen)}
-                                className="flex items-center gap-1 text-[12px] text-[#0A2E28]/75 hover:text-[#0A2E28] transition-colors p-1.5"
+                                className="flex items-center gap-1 text-[13px] lg:text-[14px] text-[#0A2E28]/75 hover:text-[#0A2E28] transition-colors p-1.5"
                                 aria-label="Change language"
                                 aria-expanded={isLangOpen}
                             >
@@ -151,7 +151,7 @@ export default function Navbar() {
 
                         <Link
                             to="/contact"
-                            className="hidden md:inline-flex items-center rounded-full bg-[#0A2E28] text-white text-[12px] px-3.5 py-1 hover:bg-[#0d5c0d] transition-colors"
+                            className="hidden lg:inline-flex items-center whitespace-nowrap rounded-full bg-[#0A2E28] text-white text-[13px] lg:text-[14px] px-3.5 py-1 hover:bg-[#0d5c0d] transition-colors"
                         >
                             {t('nav.get_started')}
                         </Link>
@@ -171,7 +171,7 @@ export default function Navbar() {
 
                         <button
                             onClick={() => setIsOpen(!isOpen)}
-                            className="md:hidden p-1.5 text-[#0A2E28]"
+                            className="lg:hidden p-1.5 text-[#0A2E28]"
                             aria-label={isOpen ? 'Close menu' : 'Open menu'}
                             aria-expanded={isOpen}
                         >
@@ -214,7 +214,7 @@ export default function Navbar() {
 
             {/* Mobile full-screen menu */}
             {isOpen && (
-                <div className="md:hidden fixed inset-x-0 top-12 bottom-0 bg-white overflow-y-auto">
+                <div className="lg:hidden fixed inset-x-0 top-12 bottom-0 bg-white overflow-y-auto">
                     <ul className="px-8 pt-6 pb-10 space-y-1">
                         {navLinks.map((link) => (
                             <li key={link.path}>
