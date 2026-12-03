@@ -126,12 +126,12 @@ export default function ChatBot() {
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-3">
                                     <div className="relative">
-                                        <img src="/afraino-icon.jpg" alt="SUGE" className="w-9 h-9 rounded-full object-cover" />
+                                        <img src="/chat-avatar.jpg" alt="SUGE, Afraino's AI assistant" className="w-9 h-9 rounded-full object-cover" />
                                         <span className={`absolute bottom-0 ${isRtl ? 'left-0' : 'right-0'} w-2.5 h-2.5 bg-[#34c759] ring-2 ring-white rounded-full`} />
                                     </div>
                                     <div className="leading-tight">
                                         <h3 className="text-[15px] font-semibold text-[#0A2E28]">SUGE</h3>
-                                        <p className="text-[12px] text-[#0A2E28]/50">{getStageIndicator()}</p>
+                                        <p className="text-[12px] text-[#0A2E28]/50">AI assistant · {getStageIndicator()}</p>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-1">
@@ -299,7 +299,7 @@ export default function ChatBot() {
                         <X className="h-6 w-6 text-[#0A2E28]/70" />
                     ) : (
                         <>
-                            <img src="/afraino-icon.jpg" alt="SUGE" className="w-14 h-14 rounded-full object-cover" />
+                            <img src="/chat-avatar.jpg" alt="Chat with SUGE, Afraino's AI assistant" className="w-14 h-14 rounded-full object-cover" />
                             <span className={`absolute top-0.5 ${isRtl ? 'left-0.5' : 'right-0.5'} w-3 h-3 bg-[#34c759] ring-2 ring-white rounded-full`} />
                         </>
                     )}

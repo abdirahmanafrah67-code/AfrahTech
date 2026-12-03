@@ -172,5 +172,11 @@
                                                 "unsplash":  "https://unsplash.com/photos/panel-discussion-with-diverse-speakers-in-a-modern-room-rOIIHqh2itM",
                                                 "alt":  "Panel discussion with diverse speakers in a modern room",
                                                 "note":  "cropped to 16:9"
-                                            }
+                                            },
+    "chat-avatar (public/chat-avatar.jpg)":  {
+                                                 "unsplash":  "https://unsplash.com/photos/ICI9aYlnW2I",
+                                                 "alt":  "A woman in a headscarf smiles for the camera",
+                                                 "photographer":  "Abdulkadir Hirabe",
+                                                 "note":  "stock photo, cropped square; used as the AI chat assistant avatar"
+                                             }
 }
