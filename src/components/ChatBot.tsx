@@ -185,16 +185,21 @@ export default function ChatBot() {
                                         transition={{ duration: 0.2 }}
                                         className={`flex flex-col ${mine ? 'items-end' : 'items-start'}`}
                                     >
-                                        <div
-                                            className={`max-w-[80%] px-4 py-2.5 text-[15px] leading-[1.4] whitespace-pre-wrap break-words rounded-[20px] ${
-                                                mine
-                                                    ? 'bg-[#1a7a1a] text-white'
-                                                    : 'bg-[#f0f1f2] text-[#0A2E28]'
-                                            }`}
-                                        >
-                                            {msg.text}
+                                        <div className={`flex items-end gap-2 max-w-[88%] ${mine ? 'justify-end' : ''}`}>
+                                            {!mine && (
+                                                <img src="/chat-avatar.jpg" alt="" className="w-7 h-7 rounded-full object-cover flex-shrink-0" />
+                                            )}
+                                            <div
+                                                className={`min-w-0 px-4 py-2.5 text-[15px] leading-[1.4] whitespace-pre-wrap break-words rounded-[20px] ${
+                                                    mine
+                                                        ? 'bg-[#1a7a1a] text-white'
+                                                        : 'bg-[#f0f1f2] text-[#0A2E28]'
+                                                }`}
+                                            >
+                                                {msg.text}
+                                            </div>
                                         </div>
-                                        <span className="mt-1 px-2 text-[11px] text-[#0A2E28]/40">
+                                        <span className={`mt-1 px-2 text-[11px] text-[#0A2E28]/40 ${mine ? '' : 'ms-9'}`}>
                                             {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                         </span>
                                     </motion.div>
@@ -202,7 +207,8 @@ export default function ChatBot() {
                             })}
 
                             {isTyping && (
-                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start">
+                                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start items-end gap-2">
+                                    <img src="/chat-avatar.jpg" alt="" className="w-7 h-7 rounded-full object-cover flex-shrink-0" />
                                     <div className="bg-[#f0f1f2] px-4 py-3.5 rounded-[20px] flex gap-1">
                                         {[0, 0.15, 0.3].map((d) => (
                                             <motion.span
